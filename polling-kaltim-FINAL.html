@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Survei Ketenagakerjaan Kalimantan Timur 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Lora:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0a4a3a;--teal2:#0d6b52;--gold:#c9922a;--gold2:#e8b84b;
+  --cream:#faf6ef;--dark:#1a1209;--muted:#6b7060;--card:#fff;--border:#d4c9a8;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden}
+
+/* HERO */
+.hero{position:relative;background:var(--teal);overflow:hidden;min-height:460px;display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,#c9922a22 0%,transparent 55%),radial-gradient(ellipse at 80% 20%,#0d6b5233 0%,transparent 55%),linear-gradient(160deg,#062e22 0%,#0a4a3a 50%,#0d5c47 100%)}
+.hero-ornament{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e8b84b' fill-rule='evenodd'%3E%3Cpath d='M40 0L50 20L40 15L30 20Z'/%3E%3Cpath d='M40 80L50 60L40 65L30 60Z'/%3E%3Cpath d='M0 40L20 30L15 40L20 50Z'/%3E%3Cpath d='M80 40L60 30L65 40L60 50Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px}
+.hero-content{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:2.5rem 3rem 0;gap:2rem;flex-wrap:wrap}
+.hero-text{flex:1;min-width:260px}
+.hero-kop{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.logo-box{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.kop-text small{display:block;color:var(--gold2);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.kop-text strong{display:block;color:#fff;font-size:.92rem;font-family:'Lora',serif}
+.hero-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem 1rem;border-radius:2px;margin-bottom:.9rem}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:900;color:#fff;line-height:1.22;text-shadow:0 2px 20px #00000044}
+.hero h1 span{color:var(--gold2)}
+.hero-sub{color:#a8c9bb;font-size:.9rem;margin-top:.8rem;line-height:1.6;max-width:480px}
+.hero-meta{display:flex;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
+.hero-meta-item{background:#ffffff14;border:1px solid #ffffff22;border-radius:8px;padding:.5rem .9rem;font-size:.76rem;color:#c5e0d4}
+.hero-meta-item strong{display:block;color:#fff;font-size:1.1rem;font-family:'Cinzel',serif}
+.hero-ilus{flex-shrink:0;width:300px;height:240px}
+.hero-ilus svg{width:100%;height:100%}
+.hero-border{position:relative;z-index:2;height:44px;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 44L0 22L100 0L200 30L300 6L400 38L500 10L600 34L700 6L800 38L900 2L1000 34L1100 0L1200 26L1200 44Z' fill='%23faf6ef'/%3E%3C/svg%3E") no-repeat bottom;background-size:100% 100%}
+
+/* LAYOUT */
+.page-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start}
+
+/* KARTU UMUM */
+.card{background:var(--card);border-radius:16px;border:1px solid var(--border);box-shadow:0 4px 24px #0a4a3a0d;overflow:hidden;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.card-body{padding:1.4rem 1.6rem}
+.sec-title{font-family:'Cinzel',serif;font-size:.78rem;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* POLL */
+.poll-header{background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 100%);padding:1.4rem 1.6rem;position:relative;overflow:hidden}
+.poll-header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e8b84b' fill-opacity='0.08'%3E%3Cpath d='M30 0L36 18L30 14L24 18Z'/%3E%3Cpath d='M30 60L36 42L30 46L24 42Z'/%3E%3C/g%3E%3C/svg%3E");background-size:60px 60px}
+.prog-wrap{background:#ffffff22;border-radius:4px;height:4px;margin-bottom:.8rem}
+#progress-bar{height:4px;background:var(--gold2);border-radius:4px;transition:width .4s ease}
+.step-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.step-counter{color:#a8d4c2;font-size:.74rem}
+.step-counter strong{color:#fff}
+.q-head{display:flex;align-items:flex-start;gap:.8rem}
+#q-icon{font-size:1.4rem;flex-shrink:0}
+#q-label{font-family:'Lora',serif;font-size:1rem;color:#fff;font-weight:600;line-height:1.45;position:relative}
+
+.opts{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem}
+.opt{display:flex;align-items:center;gap:.8rem;border:1.5px solid var(--border);border-radius:10px;padding:.65rem 1rem;cursor:pointer;transition:all .18s;background:#faf8f4}
+.opt:hover{border-color:var(--teal2);background:#f0faf5;transform:translateX(3px)}
+.opt.sel{border-color:var(--teal);background:linear-gradient(90deg,#e8f5ef,#f0fdf8);box-shadow:0 2px 12px #0a4a3a1a}
+.opt-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--teal);flex-shrink:0;transition:all .18s;background:#fff}
+.opt.sel .opt-check{border-color:var(--teal);background:var(--teal);color:#fff}
+.opt-txt{font-size:.86rem;color:var(--dark);line-height:1.35}
+.opt.sel .opt-txt{color:var(--teal);font-weight:600}
+textarea{width:100%;min-height:100px;border:1.5px solid var(--border);border-radius:10px;padding:.85rem;font-family:'DM Sans',sans-serif;font-size:.86rem;resize:vertical;outline:none;transition:border .2s;background:#faf8f4;color:var(--dark);line-height:1.6}
+textarea:focus{border-color:var(--teal)}
+
+.btn-row{display:flex;gap:.7rem;margin-top:1rem}
+.btn-prev,.btn-next{border:none;border-radius:10px;padding:.72rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-prev{background:#f0ede4;color:var(--muted);flex:1}
+.btn-prev:hover{background:#e4e0d4}
+.btn-next{background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 100%);color:#fff;flex:2;box-shadow:0 4px 16px #0a4a3a33}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px #0a4a3a44}
+.btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* SUCCESS */
+#success-wrap{display:none;flex-direction:column;align-items:center;padding:3rem 1.5rem;text-align:center;background:linear-gradient(135deg,#e8f5ef,#f0fdf8)}
+.success-icon{font-size:3.5rem;margin-bottom:.8rem;animation:bounce .6s ease}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#success-wrap h2{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--teal);margin-bottom:.5rem}
+#success-wrap p{color:var(--muted);font-size:.88rem;max-width:300px;line-height:1.6}
+.share-btn{margin-top:1rem;padding:.65rem 1.4rem;background:var(--gold);color:var(--dark);border:none;border-radius:10px;font-weight:700;font-size:.88rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:1.2rem}
+
+/* STATS + CHART */
+.total-badge{display:inline-flex;align-items:baseline;gap:.3rem;font-family:'Cinzel',serif;margin-bottom:.8rem}
+.total-badge .num{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.total-badge .lbl{font-size:.78rem;color:var(--muted)}
+.srow{display:flex;align-items:center;gap:.6rem;margin-bottom:.45rem}
+.slabel{font-size:.74rem;width:150px;flex-shrink:0;color:var(--dark);line-height:1.3}
+.sbar-wrap{flex:1;background:#e8e4d8;border-radius:4px;height:7px;min-width:30px}
+.sbar{background:var(--teal2);height:7px;border-radius:4px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.sbar.gold{background:var(--gold)}
+.snum{font-size:.7rem;color:var(--muted);white-space:nowrap;min-width:44px;text-align:right}
+
+/* PETA */
+.peta-svg{width:100%;height:auto;display:block}
+
+/* ORNAMEN DAYAK */
+.dayak-bar{width:100%;display:block}
+
+/* TOAST */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:.75rem 1.4rem;border-radius:10px;font-size:.83rem;opacity:0;transition:all .3s;pointer-events:none;z-index:999;border-left:3px solid var(--gold)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{background:var(--teal);color:#a8c9bb;text-align:center;padding:1.4rem;font-size:.76rem}
+footer strong{color:var(--gold2)}
+
+@media(max-width:800px){
+  .hero-content{padding:2rem 1.2rem 0}
+  .hero-ilus{width:200px;height:160px}
+  .page-wrap{grid-template-columns:1fr}
+  .sidebar{order:-1}
+}
+@media(max-width:480px){
+  .hero-ilus{display:none}
+  .page-wrap{padding:1.2rem 1rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-kop">
+        <div class="logo-box">🦅</div>
+        <div class="kop-text">
+          <small>Pemerintah Provinsi</small>
+          <strong>Kalimantan Timur</strong>
+        </div>
+      </div>
+      <div class="hero-badge">Survei Ketenagakerjaan 2026</div>
+      <h1>Suara Rakyat <span>Kaltim</span><br>Tentang Pengangguran</h1>
+      <p class="hero-sub">Partisipasi Anda sangat berarti bagi kebijakan ketenagakerjaan yang lebih baik di Bumi Etam.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><strong id="hero-total">—</strong>Responden</div>
+        <div class="hero-meta-item"><strong>6</strong>Pertanyaan</div>
+        <div class="hero-meta-item"><strong>5 mnt</strong>Durasi</div>
+      </div>
+    </div>
+    <div class="hero-ilus">
+      <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="sky" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#1a6b4a" stop-opacity=".5"/><stop offset="100%" stop-color="#062e22" stop-opacity="0"/></radialGradient></defs>
+        <rect width="300" height="240" fill="url(#sky)" rx="12"/>
+        <circle cx="250" cy="38" r="26" fill="#f5c95a" opacity=".9"/>
+        <polygon points="0,190 80,75 160,190" fill="#0d5c47" opacity=".7"/>
+        <polygon points="90,190 190,55 290,190" fill="#0a4a3a" opacity=".85"/>
+        <!-- pohon sawit -->
+        <line x1="28" y1="190" x2="28" y2="125" stroke="#5a3a10" stroke-width="4"/>
+        <ellipse cx="28" cy="125" rx="20" ry="11" fill="#1a7a3a" opacity=".9"/>
+        <ellipse cx="10" cy="115" rx="16" ry="7" fill="#22904a" opacity=".8" transform="rotate(-20,10,115)"/>
+        <ellipse cx="46" cy="113" rx="16" ry="7" fill="#22904a" opacity=".8" transform="rotate(20,46,113)"/>
+        <!-- pohon kanan -->
+        <line x1="268" y1="190" x2="268" y2="132" stroke="#5a3a10" stroke-width="4"/>
+        <ellipse cx="268" cy="132" rx="19" ry="10" fill="#1a7a3a"/>
+        <ellipse cx="251" cy="124" rx="15" ry="7" fill="#22904a" transform="rotate(-15,251,124)"/>
+        <ellipse cx="285" cy="122" rx="15" ry="7" fill="#22904a" transform="rotate(15,285,122)"/>
+        <!-- tanah -->
+        <rect x="0" y="188" width="300" height="52" fill="#0a3d22"/>
+        <ellipse cx="150" cy="190" rx="150" ry="16" fill="#0d4a2a"/>
+        <!-- 3 figur orang -->
+        <!-- Figur 1 berdasi+dokumen -->
+        <g transform="translate(105,145)">
+          <circle cx="0" cy="-12" r="11" fill="#f5c07a"/>
+          <ellipse cx="0" cy="-19" rx="11" ry="5" fill="#1a0a00"/>
+          <rect x="-9" y="-1" width="18" height="22" rx="4" fill="#2d4a8a"/>
+          <polygon points="0,-3 -3,8 0,14 3,8" fill="#c92a2a"/>
+          <rect x="-7" y="21" width="5" height="15" rx="2" fill="#1a2a6a"/>
+          <rect x="2" y="21" width="5" height="15" rx="2" fill="#1a2a6a"/>
+          <rect x="-22" y="1" width="14" height="18" rx="2" fill="#fff" opacity=".9"/>
+          <line x1="-20" y1="5" x2="-10" y2="5" stroke="#0a4a3a" stroke-width="1"/>
+          <line x1="-20" y1="8" x2="-10" y2="8" stroke="#0a4a3a" stroke-width="1"/>
+          <line x1="-20" y1="11" x2="-14" y2="11" stroke="#c9922a" stroke-width="1"/>
+          <line x1="9" y1="5" x2="17" y2="13" stroke="#f5c07a" stroke-width="3" stroke-linecap="round"/>
+          <text x="18" y="-18" font-size="13" fill="#e8b84b" font-weight="bold">?</text>
+        </g>
+        <!-- Figur 2 -->
+        <g transform="translate(155,150)">
+          <circle cx="0" cy="-11" r="10" fill="#e8a060"/>
+          <path d="M-9,-18 Q0,-26 9,-18 Q12,-10 9,-5 Q0,-2 -9,-5 Q-12,-10 -9,-18Z" fill="#1a0a00"/>
+          <path d="M-9,-2 Q-11,20 0,22 Q11,20 9,-2Z" fill="#8b2a6a"/>
+          <rect x="-4" y="22" width="4" height="13" rx="2" fill="#6a1a5a"/>
+          <rect x="0" y="22" width="4" height="13" rx="2" fill="#6a1a5a"/>
+          <line x1="-9" y1="4" x2="-16" y2="14" stroke="#e8a060" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="9" y1="4" x2="16" y2="10" stroke="#e8a060" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- Figur 3 -->
+        <g transform="translate(195,152)">
+          <circle cx="0" cy="-10" r="9" fill="#f0d0a0"/>
+          <ellipse cx="0" cy="-17" rx="9" ry="4" fill="#3a1a00"/>
+          <rect x="-8" y="-1" width="16" height="18" rx="3" fill="#2a8a4a"/>
+          <rect x="-6" y="17" width="4" height="13" rx="2" fill="#1a4a2a"/>
+          <rect x="2" y="17" width="4" height="13" rx="2" fill="#1a4a2a"/>
+          <line x1="-8" y1="4" x2="-15" y2="12" stroke="#f0d0a0" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="8" y1="4" x2="14" y2="8" stroke="#f0d0a0" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <text x="150" y="232" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#e8b84b" opacity=".8" letter-spacing="3">KALIMANTAN TIMUR</text>
+        <!-- corner ornament -->
+        <path d="M0,0 L28,0 L0,28Z" fill="#c9922a" opacity=".35"/>
+        <path d="M300,0 L272,0 L300,28Z" fill="#c9922a" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-border"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+
+  <!-- KIRI: FORM POLLING -->
+  <div>
+    <div class="card" style="margin-bottom:1.5rem">
+      <div id="poll-wrap">
+        <div class="poll-header">
+          <div class="prog-wrap"><div id="progress-bar" style="width:16.6%"></div></div>
+          <div class="step-info">
+            <span class="step-counter">Pertanyaan <strong id="step-num">1</strong> dari <strong>6</strong></span>
+            <span style="font-size:.68rem;color:#a8c9bb">Survei Kaltim 2026</span>
+          </div>
+          <div class="q-head">
+            <span id="q-icon">💼</span>
+            <span id="q-label">Loading...</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="opts" id="opts-wrap"></div>
+          <div class="btn-row">
+            <button class="btn-prev" onclick="prevStep()" id="prev-btn" style="visibility:hidden">← Kembali</button>
+            <button class="btn-next" onclick="nextStep()" id="next-btn">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+      <div id="success-wrap">
+        <div class="success-icon">🎉</div>
+        <h2>Terima Kasih!</h2>
+        <p>Jawaban Anda tersimpan di Firebase dan membantu kebijakan ketenagakerjaan <strong>Bumi Etam</strong>.</p>
+        <button class="share-btn" onclick="sharePolling()">📤 Bagikan Polling</button>
+      </div>
+    </div>
+
+    <!-- CHART GRAFIK -->
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-title">📈 Grafik Status Pekerjaan</div>
+        <canvas id="statusChart" height="200"></canvas>
+        <div class="sec-title" style="margin-top:1.2rem">🏙️ Grafik Asal Daerah</div>
+        <canvas id="kotaChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- KANAN: SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- STATISTIK -->
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-title">📊 Statistik Langsung</div>
+        <div class="total-badge">
+          <span class="num" id="total-num">—</span>
+          <span class="lbl">responden</span>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);margin-bottom:.6rem;font-weight:600">Status Pekerjaan</p>
+        <div id="stats-status"></div>
+        <p style="font-size:.75rem;color:var(--muted);margin:.9rem 0 .6rem;font-weight:600">Top Daerah</p>
+        <div id="stats-kota"></div>
+      </div>
+    </div>
+
+    <!-- PETA KALTIM -->
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-title">🗺️ Peta Kalimantan Timur</div>
+        <svg class="peta-svg" viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="sh"><feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#0a4a3a33"/></filter>
+            <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a9060"/>
+              <stop offset="100%" stop-color="#0d6b52"/>
+            </linearGradient>
+          </defs>
+          <rect width="380" height="300" fill="#c8e8f4" rx="8"/>
+          <text x="340" y="155" font-size="7.5" fill="#4a8aaa" font-family="DM Sans" transform="rotate(90,340,155)" text-anchor="middle" opacity=".7">Selat Makassar</text>
+          <text x="190" y="16" font-size="7.5" fill="#4a8aaa" font-family="DM Sans" text-anchor="middle" opacity=".7">Laut Sulawesi</text>
+          <!-- Shape Kaltim -->
+          <path d="M75,28 L115,18 L155,13 L195,9 L235,16 L262,28 L278,48 L288,68 L296,88 L300,108 L296,128 L286,142 L280,157 L290,172 L300,192 L295,212 L280,227 L265,237 L245,244 L225,248 L205,245 L185,235 L170,225 L160,210 L148,197 L132,188 L116,178 L100,168 L84,162 L68,157 L52,147 L42,132 L38,112 L40,92 L48,72 L62,52 Z"
+            fill="url(#pg)" stroke="#0a4a3a" stroke-width="1.5" filter="url(#sh)" opacity=".95"/>
+          <!-- Sungai Mahakam -->
+          <path d="M148,172 Q170,153 188,133 Q208,113 228,94 Q248,75 268,65" fill="none" stroke="#5ab4d4" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+          <text x="196" y="128" font-size="6.5" fill="#2a7090" font-family="DM Sans" font-weight="600" transform="rotate(-26,196,128)">Sungai Mahakam</text>
+          <!-- Titik kota -->
+          <circle cx="210" cy="168" r="7" fill="#e8b84b" stroke="#fff" stroke-width="1.5"/>
+          <text x="220" y="164" font-size="8" fill="#1a0a00" font-family="DM Sans" font-weight="700">Samarinda ★</text>
+          <circle cx="192" cy="212" r="5.5" fill="#c9922a" stroke="#fff" stroke-width="1.5"/>
+          <text x="202" y="214" font-size="7.5" fill="#1a0a00" font-family="DM Sans" font-weight="600">Balikpapan</text>
+          <circle cx="255" cy="137" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="262" y="134" font-size="7" fill="#fff" font-family="DM Sans" font-weight="600">Bontang</text>
+          <circle cx="186" cy="137" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="130" y="124" font-size="7" fill="#fff" font-family="DM Sans" font-weight="600">Kukar</text>
+          <circle cx="240" cy="88" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="246" y="86" font-size="7" fill="#fff" font-family="DM Sans" font-weight="600">Kutim</text>
+          <circle cx="210" cy="38" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="216" y="36" font-size="7" fill="#fff" font-family="DM Sans" font-weight="600">Berau</text>
+          <circle cx="122" cy="134" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="65" y="142" font-size="7" fill="#fff" font-family="DM Sans" font-weight="600">Kutai Barat</text>
+          <circle cx="162" cy="232" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="110" y="242" font-size="7" fill="#1a0a00" font-family="DM Sans" font-weight="600">PPU</text>
+          <circle cx="132" cy="255" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="94" y="262" font-size="7" fill="#1a0a00" font-family="DM Sans" font-weight="600">Paser</text>
+          <circle cx="105" cy="95" r="5" fill="#0d6b52" stroke="#fff" stroke-width="1.5"/>
+          <text x="50" y="92" font-size="7" fill="#fff" font-family="DM Sans" font-weight="600">Mahulu</text>
+          <!-- Kompas -->
+          <g transform="translate(340,268)">
+            <circle r="15" fill="#fff" opacity=".9" stroke="#0a4a3a" stroke-width="1"/>
+            <text x="0" y="-4" text-anchor="middle" font-size="7.5" fill="#c9922a" font-weight="700" font-family="DM Sans">U</text>
+            <line x1="0" y1="-11" x2="0" y2="2" stroke="#c9922a" stroke-width="1.5"/>
+            <line x1="-11" y1="0" x2="11" y2="0" stroke="#888" stroke-width="1"/>
+            <text x="0" y="11" text-anchor="middle" font-size="5.5" fill="#888" font-family="DM Sans">S</text>
+          </g>
+          <!-- Legenda -->
+          <g transform="translate(10,256)">
+            <rect width="105" height="38" rx="4" fill="#fff" opacity=".85"/>
+            <circle cx="10" cy="10" r="4" fill="#e8b84b"/><text x="18" y="13" font-size="6.5" fill="#1a0a00" font-family="DM Sans" font-weight="700">Ibu Kota Prov.</text>
+            <circle cx="10" cy="22" r="4" fill="#c9922a"/><text x="18" y="25" font-size="6.5" fill="#1a0a00" font-family="DM Sans" font-weight="600">Kota</text>
+            <circle cx="10" cy="34" r="4" fill="#0d6b52"/><text x="18" y="37" font-size="6.5" fill="#1a0a00" font-family="DM Sans">Kabupaten</text>
+          </g>
+        </svg>
+        <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:.5rem">10 Kabupaten/Kota · Luas ±127.267 km²</p>
+      </div>
+    </div>
+
+    <!-- ORNAMEN DAYAK -->
+    <div class="card" style="background:var(--teal);border-color:var(--teal)">
+      <svg class="dayak-bar" viewBox="0 0 280 70" xmlns="http://www.w3.org/2000/svg">
+        <rect width="280" height="70" fill="#0a4a3a" rx="6"/>
+        <g fill="#e8b84b" opacity=".85">
+          <polygon points="20,35 33,22 46,35 33,48"/>
+          <polygon points="56,35 69,22 82,35 69,48"/>
+          <polygon points="92,35 105,22 118,35 105,48"/>
+          <polygon points="128,35 141,22 154,35 141,48"/>
+          <polygon points="164,35 177,22 190,35 177,48"/>
+          <polygon points="200,35 213,22 226,35 213,48"/>
+          <polygon points="236,35 249,22 262,35 249,48"/>
+          <rect x="0" y="33" width="280" height="4" fill="#c9922a"/>
+          <circle cx="33" cy="35" r="3" fill="#0a4a3a"/>
+          <circle cx="69" cy="35" r="3" fill="#0a4a3a"/>
+          <circle cx="105" cy="35" r="3" fill="#0a4a3a"/>
+          <circle cx="141" cy="35" r="3" fill="#0a4a3a"/>
+          <circle cx="177" cy="35" r="3" fill="#0a4a3a"/>
+          <circle cx="213" cy="35" r="3" fill="#0a4a3a"/>
+          <circle cx="249" cy="35" r="3" fill="#0a4a3a"/>
+        </g>
+        <text x="140" y="62" text-anchor="middle" font-size="7" fill="#e8b84b" font-family="'Cinzel',serif" letter-spacing="3" opacity=".8">MOTIF DAYAK KALIMANTAN</text>
+      </svg>
+    </div>
+
+    <!-- INFO -->
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-title">ℹ️ Tentang Survei</div>
+        <p style="font-size:.8rem;color:var(--muted);line-height:1.7">Survei ini mengumpulkan data ketenagakerjaan masyarakat Kalimantan Timur untuk mendukung perencanaan program pemerintah daerah.</p>
+        <div style="margin-top:.8rem;padding:.65rem;background:#f0faf5;border-radius:8px;border-left:3px solid var(--teal)">
+          <p style="font-size:.76rem;color:var(--teal);font-weight:600">🔒 Data Aman &amp; Anonim</p>
+          <p style="font-size:.73rem;color:var(--muted);margin-top:.3rem">Jawaban hanya digunakan untuk keperluan statistik ketenagakerjaan.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>Survei Ketenagakerjaan Kalimantan Timur</strong> — Powered by Firebase Realtime Database</p>
+  <p style="margin-top:.3rem;opacity:.7">Dinas Tenaga Kerja &amp; Transmigrasi Provinsi Kalimantan Timur</p>
+</footer>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, push, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFQOSinlJcpgoRz_2-HxWSgPC9nLO8vOw",
+  authDomain: "pollingpengangguran-kaltim.firebaseapp.com",
+  databaseURL: "https://pollingpengangguran-kaltim-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "pollingpengangguran-kaltim",
+  storageBucket: "pollingpengangguran-kaltim.firebasestorage.app",
+  messagingSenderId: "236209700617",
+  appId: "1:236209700617:web:3f6dca668bf57624841dd8",
+  measurementId: "G-QYJQ14VLPP"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let step = 0, answers = {};
+
+const questions = [
+  {id:"status",label:"Status Pekerjaan Saat Ini",icon:"💼",type:"radio",
+    options:["Bekerja Penuh Waktu","Bekerja Paruh Waktu","Pengangguran (mencari kerja)","Tidak bekerja & tidak mencari kerja","Pelajar / Mahasiswa"]},
+  {id:"lama_nganggur",label:"Berapa Lama Anda Menganggur?",icon:"⏳",type:"radio",
+    options:["Tidak berlaku","Kurang dari 3 bulan","3 hingga 6 bulan","6 hingga 12 bulan","Lebih dari 1 tahun"]},
+  {id:"pendidikan",label:"Pendidikan Terakhir",icon:"🎓",type:"radio",
+    options:["SD / Sederajat","SMP / Sederajat","SMA / SMK / Sederajat","D3 / D4","Sarjana (S1)","Pascasarjana (S2/S3)"]},
+  {id:"kab_kota",label:"Kabupaten / Kota Tempat Tinggal",icon:"📍",type:"radio",
+    options:["Samarinda","Balikpapan","Bontang","Kutai Kartanegara","Kutai Timur","Kutai Barat","Berau","Penajam Paser Utara","Paser","Mahakam Ulu"]},
+  {id:"alasan",label:"Kendala Utama Mendapatkan Pekerjaan",icon:"🔍",type:"radio",
+    options:["Kurang lowongan kerja","Keterampilan tidak sesuai","Lokasi jauh / transportasi","Gaji tidak sesuai harapan","Persaingan sangat ketat","Tidak ada kendala"]},
+  {id:"harapan",label:"Harapan & Saran untuk Pemerintah Kaltim",icon:"✍️",type:"textarea",
+    placeholder:"Tuliskan harapan dan saran Anda..."}
+];
+
+// Init charts
+const statusChart = new Chart(document.getElementById('statusChart'), {
+  type:'bar',
+  data:{labels:[],datasets:[{label:'Responden',data:[],backgroundColor:'#0d6b52',borderRadius:6}]},
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}
+});
+const kotaChart = new Chart(document.getElementById('kotaChart'), {
+  type:'doughnut',
+  data:{labels:[],datasets:[{data:[],backgroundColor:['#0a4a3a','#c9922a','#e8b84b','#0d6b52','#2da866','#8b2a6a','#2d4a8a','#c92a2a','#5a3a10','#3a8a6a']}]},
+  options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}}
+});
+
+function renderStep() {
+  const q = questions[step];
+  document.getElementById('progress-bar').style.width = `${((step+1)/questions.length)*100}%`;
+  document.getElementById('step-num').textContent = step+1;
+  document.getElementById('q-icon').textContent = q.icon;
+  document.getElementById('q-label').textContent = q.label;
+  document.getElementById('next-btn').textContent = step===questions.length-1 ? 'Kirim Jawaban →' : 'Selanjutnya →';
+  document.getElementById('prev-btn').style.visibility = step===0?'hidden':'visible';
+
+  let html = '';
+  if (q.type==='radio') {
+    q.options.forEach(opt => {
+      const sel = answers[q.id]===opt;
+      html += `<div class="opt ${sel?'sel':''}" onclick="selectOpt('${q.id}','${opt}',this)">
+        <div class="opt-check">${sel?'✓':''}</div>
+        <span class="opt-txt">${opt}</span>
+      </div>`;
+    });
+  } else {
+    html = `<textarea placeholder="${q.placeholder}" oninput="answers['${q.id}']=this.value">${answers[q.id]||''}</textarea>`;
+  }
+  document.getElementById('opts-wrap').innerHTML = html;
+}
+
+window.selectOpt = function(id, val, el) {
+  answers[id] = val;
+  document.querySelectorAll('.opt').forEach(e => { e.classList.remove('sel'); e.querySelector('.opt-check').textContent=''; });
+  el.classList.add('sel');
+  el.querySelector('.opt-check').textContent='✓';
+};
+
+window.nextStep = async function() {
+  const q = questions[step];
+  if (!answers[q.id] && q.type!=='textarea') { showToast('Pilih salah satu jawaban terlebih dahulu'); return; }
+  if (step<questions.length-1) { step++; renderStep(); }
+  else await submitPoll();
+};
+
+window.prevStep = function() { if(step>0){step--;renderStep();} };
+
+async function submitPoll() {
+  const btn = document.getElementById('next-btn');
+  btn.disabled=true; btn.textContent='Mengirim...';
+  try {
+    await push(ref(db,'polling_pengangguran'), {...answers, timestamp: new Date().toISOString()});
+    document.getElementById('poll-wrap').style.display='none';
+    document.getElementById('success-wrap').style.display='flex';
+    loadStats();
+  } catch(e) {
+    showToast('Gagal mengirim. Periksa koneksi internet.');
+    console.error(e);
+    btn.disabled=false; btn.textContent='Kirim Jawaban →';
+  }
+}
+
+async function loadStats() {
+  try {
+    const snap = await get(ref(db,'polling_pengangguran'));
+    if (!snap.exists()) { document.getElementById('total-num').textContent='0'; document.getElementById('hero-total').textContent='0'; return; }
+    const entries = Object.values(snap.val());
+    const total = entries.length;
+    document.getElementById('total-num').textContent = total;
+    document.getElementById('hero-total').textContent = total;
+
+    // Status count
+    const sCnt = {};
+    entries.forEach(e=>{ const s=e.status||'Lainnya'; sCnt[s]=(sCnt[s]||0)+1; });
+    const sSorted = Object.entries(sCnt).sort((a,b)=>b[1]-a[1]);
+    document.getElementById('stats-status').innerHTML = sSorted.map(([k,v])=>`
+      <div class="srow">
+        <div class="slabel">${k}</div>
+        <div class="sbar-wrap"><div class="sbar" style="width:${Math.round(v/total*100)}%"></div></div>
+        <div class="snum">${v} (${Math.round(v/total*100)}%)</div>
+      </div>`).join('');
+
+    // Kota count
+    const kCnt = {};
+    entries.forEach(e=>{ const k=e.kab_kota||'Lainnya'; kCnt[k]=(kCnt[k]||0)+1; });
+    const kSorted = Object.entries(kCnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    document.getElementById('stats-kota').innerHTML = kSorted.map(([k,v])=>`
+      <div class="srow">
+        <div class="slabel">${k}</div>
+        <div class="sbar-wrap"><div class="sbar gold" style="width:${Math.round(v/total*100)}%"></div></div>
+        <div class="snum">${v}</div>
+      </div>`).join('');
+
+    // Update charts
+    statusChart.data.labels = sSorted.map(([k])=>k);
+    statusChart.data.datasets[0].data = sSorted.map(([,v])=>v);
+    statusChart.update();
+
+    kotaChart.data.labels = kSorted.map(([k])=>k);
+    kotaChart.data.datasets[0].data = kSorted.map(([,v])=>v);
+    kotaChart.update();
+  } catch(e) { console.warn(e); }
+}
+
+window.sharePolling = function() {
+  if (navigator.share) navigator.share({title:'Polling Pengangguran Kaltim 2026',url:location.href});
+  else { navigator.clipboard.writeText(location.href); showToast('Link disalin! Bagikan ke teman Anda.'); }
+};
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{ renderStep(); loadStats(); });
+</script>
+</body>
+</html>
